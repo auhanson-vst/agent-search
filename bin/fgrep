@@ -1,0 +1,5 @@
+#!/bin/bash
+# agent-search guarded wrapper for 'fgrep' — blocks searches rooted at "/".
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$DIR/search-guard.sh"
+search_guard_run "pattern-first" "$DIR" "fgrep" "$@"
